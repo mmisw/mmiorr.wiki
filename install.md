@@ -2,6 +2,8 @@
 
 Notes adapted from the [wiki page](https://github.com/mmisw/miscn/wiki/u2g-mmisw) describing a host migration of the system. CentOS was the target machine in that opportunity. Package installation commands below may need to be changed to the corresponding install commands for the target OS. Not all details are provided here. You will likely need to see some of the files referenced here on the TAMU deployment to complete the steps. 
 
+*Note*:  Also refer to this [log](https://github.com/mmisw/miscn/wiki/u2g-mmisw-log) for various adjustments done prior, during and post-migration for the TAMU instance.
+
 ## Base location
 
 `/opt/MMI-ORR/`: This is the base directory for various resources used by the ORR. This location is not hard-coded but configurable (see below).
