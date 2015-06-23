@@ -10,7 +10,7 @@ Notes adapted from the [wiki page](https://github.com/mmisw/miscn/wiki/u2g-mmisw
 $ sudo mkdir /opt/MMI-ORR
 $ sudo chown `whoami` /opt/MMI-ORR
 $ mkdir /opt/MMI-ORR/code
-$ cd /opt/MMI-ORR/Downloads/
+$ mkdir /opt/MMI-ORR/Downloads/
 ```
 
 ## Software required
@@ -289,8 +289,6 @@ To allow anonymous users to do queries against the `mmiorr` repository:
     agraph         	0:off	1:off	2:off	3:on	4:on	5:on	6:off
 
 ## MySQL
-
-(there was a mysql installation, but apparently incomplete)
 
 ```shell
 $ sudo yum install mysql-server mysql php-mysql
@@ -606,4 +604,5 @@ $ sudo chown -R tomcat /opt/MMI-ORR/workspace
 $ ant war
 $ sudo cp _generated/orr.war /opt/tomcat/webapps/
 ```
-orr.log and catalina.out show that the installation went OK.
+
+Check `orr.log` and `catalina.out` (under `/opt/tomcat/webapps/`` to confirm the installation went OK.
