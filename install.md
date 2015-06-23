@@ -605,4 +605,4 @@ $ ant war
 $ sudo cp _generated/orr.war /opt/tomcat/webapps/
 ```
 
-Check `orr.log` and `catalina.out` (under `/opt/tomcat/webapps/`` to confirm the installation went OK.
+Check `orr.log` and `catalina.out` (under `/opt/tomcat/logs/`` to confirm the installation went OK.
