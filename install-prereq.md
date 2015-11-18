@@ -1,25 +1,11 @@
 ## Prerequisites 
 
-- SVN
-- Git
 - Java 7
 - Apache HTTP server
 - Apache Tomcat
 - AllegroGraph server
 - MySQL
 - BioPortal core
-
-
-**GCC**
-
-Required to build the Apache module for Tomcat.
-
-    $ sudo yum groupinstall 'Development Tools'
-    $ gcc --version
-    gcc (GCC) 4.4.7 20120313 (Red Hat 4.4.7-3)
-    Copyright (C) 2010 Free Software Foundation, Inc.
-    This is free software; see the source for copying conditions.  There is NO
-    warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
 **Java 7** ([installation on centos](http://www.if-not-true-then-false.com/2010/install-sun-oracle-java-jdk-jre-7-on-fedora-centos-red-hat-rhel/))
 
@@ -42,12 +28,12 @@ Required to build the Apache module for Tomcat.
     java version "1.7.0_21"
     Java(TM) SE Runtime Environment (build 1.7.0_21-b11)
     Java HotSpot(TM) 64-Bit Server VM (build 23.21-b01, mixed mode)
-    
-
 
 **Apache HTTP server** (devel)
 
     $ sudo yum install httpd-devel.x86_64
+
+
 
 **Apache Tomcat**
 
@@ -58,21 +44,6 @@ Required to build the Apache module for Tomcat.
     $ sudo chown -R tomcat:tomcat /opt/tomcat/
 
 
-**Subversion**
-
-A Subversion client is used to get the BioPortal code.
-
-    $ sudo yum install subversion
-    $ svn --version
-    svn, version 1.6.11 (r934486)
-       compiled Apr 11 2013, 16:13:51
-
-**Git**
-
-A Git client is used to get the ORR code.
-
-    $ sudo yum install git
-
 **Apache Ant**
 
     $ wget "http://mirror.cogentco.com/pub/apache//ant/binaries/apache-ant-1.9.0-bin.tar.gz"
@@ -80,25 +51,20 @@ A Git client is used to get the ORR code.
     $ sudo tar zxf ~-/apache-ant-1.9.0-bin.tar.gz
     $ vi ~/.bash_profile  # to set ANT_HOME
 
-
-**Google Web Toolkit (GWT)**
-
-The ORR Portal application requires GWT 1.5.2:
-
-```shell
-cd /opt/MMI-ORR/Downloads/
-wget http://google-web-toolkit.googlecode.com/files/gwt-linux-1.5.2.tar.bz2
-bunzip2 gwt-linux-1.5.2.tar.bz2
-cd /opt/
-sudo tar xf /opt/MMI-ORR/Downloads/gwt-linux-1.5.2.tar
-```
-GWT gets installed in `/opt/gwt-linux-1.5.2`
-
-
-
 ## Apache and Tomcat configs
 
 ### Building mod_jk
+
+GCC is required to build the Apache module for Tomcat.
+
+    $ sudo yum groupinstall 'Development Tools'
+    $ gcc --version
+    gcc (GCC) 4.4.7 20120313 (Red Hat 4.4.7-3)
+    Copyright (C) 2010 Free Software Foundation, Inc.
+    This is free software; see the source for copying conditions.  There is NO
+    warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Get the connector, build it, and install it:
 
     $ wget "http://mirror.reverse.net/pub/apache/tomcat/tomcat-connectors/jk/tomcat-connectors-1.2.37-src.tar.gz"
 
@@ -162,13 +128,14 @@ Create a `/etc/init.d/tomcat` file as a copy of the corresponding file on the TA
     $ sudo /sbin/chkconfig --list tomcat
     tomcat          0:off   1:off   2:off   3:on    4:on    5:on    6:off
 
-**Note**: In the TAMU deployment there was already a 'tomcat' user but it was not playing well with a launch command, so I simply removed it (`/usr/sbin/userdel`) and added it again (`/usr/sbin/useradd`).
 
 At this point Apache HTTP and Tomcat should be completely set up and running. Try something like `telnet localhost 80` for a quick verification.
 
 ## AllegroGraph server
 
 Note: This step can be postponed until a working ORR deployment is initially in place.
+
+The following based on an installation of AllegroGraph Server 4.11.
 
 Downloaded `agraph-4.11-1.x86_64.rpm` from http://www.franz.com/agraph/downloads/:
 
@@ -322,6 +289,8 @@ installation should now be secure.
 ```
 
 ## BioPortal
+
+A Subversion client program is needed to get the BioPortal code.
 
 Code checkout
 ```shell
