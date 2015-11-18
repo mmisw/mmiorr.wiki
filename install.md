@@ -47,7 +47,7 @@ portal.service.url = http://mmisw.org/orr
 
 bioportal.rest.url       = http://localhost:8080/bioportal/rest
 bioportal.jdbc.url       = jdbc:mysql://localhost:3306/bioportal
-bioportal.jdbc.username  = bioportal_db_password
+bioportal.jdbc.username  = bioportal_db_username
 bioportal.jdbc.password  = bioportal_db_password
 
 agraph.version  = 4.14
@@ -118,6 +118,8 @@ fi
 
 ```shell
 $ cd /opt/MMI-ORR/code/mmiorr/org.mmisw.orrportal
+```
+
 $ cp sample.build.properties build.properties
 $ vi build.properties
 ```
