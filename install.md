@@ -27,11 +27,13 @@ $ cd /opt/MMI-ORR/code/
 $ git clone https://github.com/mmisw/mmiorr.git
 ```
 
-### Build Ont service
+### Ont service
 
 ```shell
 $ cd /opt/MMI-ORR/code/mmiorr/org.mmisw.ont
 ```
+
+#### Build
 
 The master build properties are captured and described in `build.properties`.
 
@@ -55,15 +57,7 @@ agraph.username = agraph_username
 agraph.password = agraph_password
 ```
 
-Some of the mentioned working directories need to exist :
-```shell
-$ sudo mkdir -p /opt/MMI-ORR/workspace/mmiregistry/agraph/ts
-$ sudo mkdir -p /opt/MMI-ORR/workspace/bioportal/resources
-$ sudo mkdir -p /opt/MMI-ORR/workspace/mmiregistry/preuploads/voc2rdf
-$ sudo mkdir -p /opt/MMI-ORR/workspace/mmiregistry/internal
-```
-
-We're ready to build Ont, but the following is needed for the MySQL JDBC driver to be found at runtime: 
+The following is needed for the MySQL JDBC driver to be found at runtime: 
 - Copy the driver library, `mysql-connector-java-5.1.6-bin.jar` from the BioPortal codebase to Tomcat's `lib/` directory
 ```shell
 $ sudo cp -pi /opt/MMI-ORR/code/bioportal/1005/WebRoot/WEB-INF/lib/mysql-connector-java-5.1.6-bin.jar /opt/tomcat/lib/
@@ -78,12 +72,11 @@ $ ant war
 $ sudo chown -R tomcat:tomcat /opt/MMI-ORR/workspace/mmiregistry
 $ sudo cp  _generated/ont.war /opt/tomcat/webapps/
 $ tail -f /opt/tomcat/logs/catalina.out
-2015-11-17 21:06:10,827 INFO  [org.mmisw.ont.OntServlet] - MMI Ontology and Term URI Resolver. Version 2.5.4 (201511171913): initializing
 ...
 2015-11-17 21:06:11,389 INFO  [org.mmisw.ont.OntServlet] - MMI Ontology and Term URI Resolver. Version 2.5.4 (201511171913): init complete.
 ```
 
-For a basic tests open http://localhost:8080/ont 
+For a basic test open http://localhost:8080/ont 
 
 
 ### Other preparations
@@ -114,40 +107,127 @@ fi
 
 
 
-## ORR Portal
+### ORR Portal
 
 ```shell
 $ cd /opt/MMI-ORR/code/mmiorr/org.mmisw.orrportal
 ```
 
-$ cp sample.build.properties build.properties
-$ vi build.properties
-```
+#### Build
 
-Adjusted properties:
+The master build properties are captured and described in `build.properties`.
+
+For local customization create and edit a new file `local.build.properties`
+
+The adjusted build properties are typically:
+
 ```properties
 GWT_HOME = /opt/gwt-linux-1.5.2
+
 appserver.home = /opt/tomcat
-appserver.host = http://mmisw.tamucc.edu
-ont.service.url = http://mmisw.tamucc.edu/ont
-ontbrowser.service.url = -
-orrportal.pre.uploads.dir = /opt/MMI-ORR/workspace/mmiregistry/preuploads/
-orrportal.voc2rdf.dir = /opt/MMI-ORR/workspace/mmiregistry/preuploads/voc2rdf/
-orrportal.preview.dir = /opt/MMI-ORR/workspace/mmiregistry/previews/
-orrportal.resource.dir = /opt/MMI-ORR/workspace/mmiregistry/resources/
-mail.usr = uuuu@gmail.com
-mail.pw = xxxx
-ga.uanumber = UA-16970585-1
 ```
 
-*Note*:  Need to review the code to confirm, but I think you have to use a google email account (as indicated above) for the email-related functionality in the ORR.
+At this point we can build the WAR file:
+```shell
+$ ant
+```
+this generates `_generated/orr.war`.
+
+Do not deploy it yet as there's some runtime configuration to be specified.
+
+#### Runtime configuration
+
+Use `template.mmiorr.conf` as a basis to create and edit a new file `mmiorr.conf` for your local runtime configuration.
+
+This file looks like the following:
+
+(note: `#` and `//` indicate the beginning of a comment, which goes until the end of the line.)
+
+```properties
+# --------------------------------------------------------------------------------------------------
+// (Required) URL of the MMI Ont service
+ont.service.url = "http://mmisw.org/ont"
+
+# --------------------------------------------------------------------------------------------------
+// (Required) ORR workspace directory:
+workspace = "/opt/MMI-ORR/workspace/mmiregistry"
+
+# --------------------------------------------------------------------------------------------------
+// (Required) email account information used for user account management and notifications.
+email {
+  username = "...@gmail.com"
+  password = "..."
+}
+
+# --------------------------------------------------------------------------------------------------
+// (Opt) Google Analytics UA number.
+ga.uanumber = "UA-xxxxxxx-x"
+
+# --------------------------------------------------------------------------------------------------
+// (Opt) Branding options
+branding {
+  // logo: location of image shown in the upper left corner of the page.
+  #logo = ${workspace}/mylogo.png
+
+  // string used in page's <title> and some other places
+  #app.title = "my ontology registry"
+
+  // "Terms of Use" link.
+  // Only has effect (with omission in the UI if undefined) if the logo is also overwritten.
+  #tou.url = "http://example.net/tou"
+}
+
+##########################################################
+# You won't probably need to change any of the following
+##########################################################
+
+# --------------------------------------------------------------------------------------------------
+# URI of the resourceType OWL class:
+# Instances of this class are used to populate the corresponding selection GUI component
+resourceType.class = "http://mmisw.org/ont/mmi/resourcetype/ResourceType"
+
+# --------------------------------------------------------------------------------------------------
+# URI of the Authority OWL class:
+# Instances of this class are used to populate the corresponding selection GUI component
+authority.class = "http://mmisw.org/ont/mmi/authority/Authority"
+```
+
+The location of this runtime configuration file needs to be `/etc/mmiorr.conf`.
+
+(hint: keep the file under `/opt/MMI-ORR/code/mmiorr/org.mmisw.orrportal/` and use a symlink.)
+
+Create the needed directories:
 
 ```shell
 $ sudo mkdir -p /opt/MMI-ORR/workspace/mmiregistry/previews
 $ sudo mkdir -p /opt/MMI-ORR/workspace/mmiregistry/resources
 $ sudo chown -R tomcat /opt/MMI-ORR/workspace
-$ ant war
+```
+
+Now we can deploy the ORR:
+```
 $ sudo cp _generated/orr.war /opt/tomcat/webapps/
 ```
 
-Check `orr.log` and `catalina.out` (under `/opt/tomcat/logs/`` to confirm the installation went OK.
+Check `catalina.out` (under `/opt/tomcat/logs/`` to confirm the installation went OK:
+
+```
+$ tail -F /opt/tomcat/logs/catalina.out
+...
+INFO: Deploying web application archive /opt/apache-tomcat-7.0.40/webapps/orr.war
+2015-11-17 21:31:52,950 INFO  [org.mmisw.orrportal.gwt.server.OrrServiceImpl] - initializing ORR Portal...
+2015-11-17 21:31:53,013 INFO  [org.mmisw.orrportal.gwt.server.OrrConfig] - Loading configuration from /etc/mmiorr.conf
+2015-11-17 21:31:53,020 INFO  [org.mmisw.orrportal.gwt.server.OrrConfig] - Loaded OrrConfig: OrrConfig{
+  ontServiceUrl      = http://mmisw.org/ont
+  workspaceDir       = /opt/MMI-ORR/workspace/mmiregistry
+  preUploadsDir      = /opt/MMI-ORR/workspace/mmiregistry/ontmd/preuploads
+  voc2rdfDir         = /opt/MMI-ORR/workspace/mmiregistry/ontmd/preuploads/voc2rdf
+  previewDir         = /opt/MMI-ORR/workspace/mmiregistry/ontmd/previews
+  emailUsername      = ...@gmail.com
+  brandingLogo       = null
+  brandingAppTitle   = null
+  brandingTouUrl     = http://marinemetadata.org/orr/tou
+  resourceTypeClass  = http://mmisw.org/ont/mmi/resourcetype/ResourceType
+  authorityClass     = http://mmisw.org/ont/mmi/authority/Authority}
+...
+
