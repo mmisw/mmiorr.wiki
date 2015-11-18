@@ -1,13 +1,13 @@
 ## Prerequisites 
 
-- Java 7
+- JDK 7
 - Apache HTTP server
 - Apache Tomcat
 - AllegroGraph server
 - MySQL
 - BioPortal core
 
-**Java 7** ([installation on centos](http://www.if-not-true-then-false.com/2010/install-sun-oracle-java-jdk-jre-7-on-fedora-centos-red-hat-rhel/))
+**JDK 7** ([installation on centos](http://www.if-not-true-then-false.com/2010/install-sun-oracle-java-jdk-jre-7-on-fedora-centos-red-hat-rhel/))
 
     $ cd /opt/MMI-ORR/Downloads
     $ # get the file from oracle (jdk-7u21-linux-x64.rpm)
