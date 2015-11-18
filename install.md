@@ -1,6 +1,8 @@
 # MMI ORR installation instructions
 
-Notes adapted from the [wiki page](https://github.com/mmisw/miscn/wiki/u2g-mmisw) describing a host migration of the system. CentOS was the target machine in that opportunity. Package installation commands may need to be changed to the corresponding install commands for the target OS. Not all details are provided here. You will likely need to see some of the files referenced here on the TAMU deployment to complete the steps. 
+**NOTE:** These instructions are being updated/simplified as we make progress on [#353](https://github.com/mmisw/mmiorr/issues/353). Feedback welcome.
+
+Notes initially adapted from the [wiki page](https://github.com/mmisw/miscn/wiki/u2g-mmisw) describing a host migration of the system. CentOS was the target machine in that opportunity. Package installation commands may need to be changed to the corresponding install commands for the target OS. Not all details are provided here. You will likely need to see some of the files referenced here on the TAMU deployment to complete the steps. 
 
 *Note*:  Also refer to this [log](https://github.com/mmisw/miscn/wiki/u2g-mmisw-log) for various adjustments done prior, during and post-migration for the TAMU instance.
 
