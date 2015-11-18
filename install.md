@@ -113,18 +113,39 @@ fi
 $ cd /opt/MMI-ORR/code/mmiorr/org.mmisw.orrportal
 ```
 
+#### Google Web Toolkit (GWT)
+
+The ORR Portal application requires GWT 1.5.2:
+
+```shell
+$ cd /opt/MMI-ORR/Downloads/
+$ wget http://google-web-toolkit.googlecode.com/files/gwt-linux-1.5.2.tar.bz2
+$ bunzip2 gwt-linux-1.5.2.tar.bz2
+$ cd /opt/MMI-ORR/
+$ tar xf /opt/MMI-ORR/Downloads/gwt-linux-1.5.2.tar
+```
+GWT gets installed in `/opt/MMI-ORR/gwt-linux-1.5.2`.
+
+
 #### Build
 
 The master build properties are captured and described in `build.properties`.
 
-For local customization create and edit a new file `local.build.properties`
+For local customization create and edit a new file `local.build.properties`.
 
-The adjusted build properties are typically:
+The adjusted build properties are typically only the following:
 
 ```properties
-GWT_HOME = /opt/gwt-linux-1.5.2
+# the "home" of your Google Web Toolkit installation
+GWT_HOME = /opt/MMI-ORR/gwt-linux-1.5.2
 
+# Where the application server is installed:
 appserver.home = /opt/tomcat
+
+# Google Analytics UA number:
+# If defined, analytics tracking is handled.
+ga.uanumber = UA-xxxxxxx-x
+
 ```
 
 At this point we can build the WAR file:
@@ -137,11 +158,11 @@ Do not deploy it yet as there's some runtime configuration to be specified.
 
 #### Runtime configuration
 
-Use `template.mmiorr.conf` as a basis to create and edit a new file `mmiorr.conf` for your local runtime configuration.
+Make a copy of `template.mmiorr.conf` as `mmiorr.conf` for your local runtime configuration.
 
-This file looks like the following:
+`mmiorr.conf` will look like the following (only properties likely to be adjusted are shown):
 
-(note: `#` and `//` indicate the beginning of a comment, which goes until the end of the line.)
+(`#` and `//` indicate the beginning of a comment, which goes until the end of the line.)
 
 ```properties
 # --------------------------------------------------------------------------------------------------
@@ -154,14 +175,11 @@ workspace = "/opt/MMI-ORR/workspace/mmiregistry"
 
 # --------------------------------------------------------------------------------------------------
 // (Required) email account information used for user account management and notifications.
+// It needs to be a google account.
 email {
   username = "...@gmail.com"
   password = "..."
 }
-
-# --------------------------------------------------------------------------------------------------
-// (Opt) Google Analytics UA number.
-ga.uanumber = "UA-xxxxxxx-x"
 
 # --------------------------------------------------------------------------------------------------
 // (Opt) Branding options
@@ -177,19 +195,6 @@ branding {
   #tou.url = "http://example.net/tou"
 }
 
-##########################################################
-# You won't probably need to change any of the following
-##########################################################
-
-# --------------------------------------------------------------------------------------------------
-# URI of the resourceType OWL class:
-# Instances of this class are used to populate the corresponding selection GUI component
-resourceType.class = "http://mmisw.org/ont/mmi/resourcetype/ResourceType"
-
-# --------------------------------------------------------------------------------------------------
-# URI of the Authority OWL class:
-# Instances of this class are used to populate the corresponding selection GUI component
-authority.class = "http://mmisw.org/ont/mmi/authority/Authority"
 ```
 
 The location of this runtime configuration file needs to be `/etc/mmiorr.conf`.
@@ -230,4 +235,3 @@ INFO: Deploying web application archive /opt/apache-tomcat-7.0.40/webapps/orr.wa
   resourceTypeClass  = http://mmisw.org/ont/mmi/resourcetype/ResourceType
   authorityClass     = http://mmisw.org/ont/mmi/authority/Authority}
 ...
-
