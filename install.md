@@ -39,7 +39,7 @@ $ cd /opt/MMI-ORR/code/mmiorr/org.mmisw.ont
 
 The master build properties are captured and described in `build.properties`.
 
-For local customization create and edit a new file `local.build.properties`
+For local customization create and edit a new file `local.build.properties`. Only the properties to be overwritten or that are required but with no default value need to be indicated here.
 
 The adjusted properties are typically:
 
@@ -133,7 +133,7 @@ GWT gets installed in `/opt/MMI-ORR/gwt-linux-1.5.2`.
 
 The master build properties are captured and described in `build.properties`.
 
-For local customization create and edit a new file `local.build.properties`.
+For local customization create and edit a new file `local.build.properties`. Only the properties to be overwritten or that are required but with no default value need to be indicated here.
 
 The adjusted build properties are typically only the following:
 
@@ -164,36 +164,35 @@ Make a copy of `template.mmiorr.conf` as `mmiorr.conf` for your local runtime co
 
 `mmiorr.conf` will look like the following (only properties likely to be adjusted are shown):
 
-(`#` and `//` indicate the beginning of a comment, which goes until the end of the line.)
 
 ```properties
-# --------------------------------------------------------------------------------------------------
-// (Required) URL of the MMI Ont service
+## --------------------------------------------------------------------------------------------------
+## (Required) URL of the MMI Ont service
 ont.service.url = "http://mmisw.org/ont"
 
-# --------------------------------------------------------------------------------------------------
-// (Required) ORR workspace directory:
+## --------------------------------------------------------------------------------------------------
+## (Required) ORR workspace directory:
 workspace = "/opt/MMI-ORR/workspace/mmiregistry"
 
-# --------------------------------------------------------------------------------------------------
-// (Required) email account information used for user account management and notifications.
-// It needs to be a google account.
+## --------------------------------------------------------------------------------------------------
+## (Required) email account information used for user account management and notifications.
+## It needs to be a google account.
 email {
   username = "...@gmail.com"
   password = "..."
 }
 
 # --------------------------------------------------------------------------------------------------
-// (Opt) Branding options
+## (Opt) Branding options
 branding {
-  // logo: location of image shown in the upper left corner of the page.
+  ## logo: location of image shown in the upper left corner of the page.
   #logo = ${workspace}/mylogo.png
 
-  // string used in page's <title> and some other places
+  ## string used in page's <title> and some other places
   #app.title = "my ontology registry"
 
-  // "Terms of Use" link.
-  // Only has effect (with omission in the UI if undefined) if the logo is also overwritten.
+  ## "Terms of Use" link.
+  ## Only has effect (with omission in the UI if undefined) if the logo is also overwritten.
   #tou.url = "http://example.net/tou"
 }
 
@@ -201,9 +200,9 @@ branding {
 
 The location of this runtime configuration file needs to be `/etc/mmiorr.conf`.
 
-(hint: keep the file under `/opt/MMI-ORR/code/mmiorr/org.mmisw.orrportal/` and use a symlink.)
+*Hint*: keep the file under `/opt/MMI-ORR/code/mmiorr/org.mmisw.orrportal/` and use a symlink from `/etc/mmiorr.conf`.
 
-Create the needed directories:
+Create the needed directories (TODO automate this)
 
 ```shell
 $ sudo mkdir -p /opt/MMI-ORR/workspace/mmiregistry/previews
