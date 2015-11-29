@@ -81,33 +81,6 @@ $ tail -f /opt/tomcat/logs/catalina.out
 For a basic test open http://localhost:8080/ont 
 
 
-### Other preparations
-
-Enable workaround described at http://marinemetadata.org/mmiorrdeplmtech/log/log20110523a to avoid mysql connection problem:
-
-Crontab:
-```
-0-59/5 * * * *  /home/uuuuu/bin/orr_heartbeat.sh
-```
-
-`orr_heartbeat.sh`:
-```
-# bioportal/rest/users:
-TIME=`date`
-CODE=`curl -s -w '%{http_code}' 'http://localhost/bioportal/rest/users' -o  /tmp/orr_bioportal_users.xml`
-if [ "200" != "$CODE" ]; then
-        echo "$TIME: error requesting bioportal/rest/users, code=$CODE";
-fi
- 
-# ont?listall:
-TIME=`date`
-CODE=`curl -s -w '%{http_code}' 'http://localhost/ont?listall' -o  /tmp/orr_ont_listall.csv`
-if [ "200" != "$CODE" ]; then
-        echo "$TIME: error requesting ont?listall, code=$CODE";
-fi
-```
-
-
 
 ### ORR Portal
 
@@ -236,3 +209,32 @@ INFO: Deploying web application archive /opt/apache-tomcat-7.0.40/webapps/orr.wa
   resourceTypeClass  = http://mmisw.org/ont/mmi/resourcetype/ResourceType
   authorityClass     = http://mmisw.org/ont/mmi/authority/Authority}
 ...
+
+
+
+### Other preparations
+
+Enable workaround described at http://marinemetadata.org/mmiorrdeplmtech/log/log20110523a to avoid mysql connection problem:
+
+Crontab:
+```
+0-59/5 * * * *  /home/uuuuu/bin/orr_heartbeat.sh
+```
+
+`orr_heartbeat.sh`:
+```
+# bioportal/rest/users:
+TIME=`date`
+CODE=`curl -s -w '%{http_code}' 'http://localhost/bioportal/rest/users' -o  /tmp/orr_bioportal_users.xml`
+if [ "200" != "$CODE" ]; then
+        echo "$TIME: error requesting bioportal/rest/users, code=$CODE";
+fi
+ 
+# ont?listall:
+TIME=`date`
+CODE=`curl -s -w '%{http_code}' 'http://localhost/ont?listall' -o  /tmp/orr_ont_listall.csv`
+if [ "200" != "$CODE" ]; then
+        echo "$TIME: error requesting ont?listall, code=$CODE";
+fi
+```
+
