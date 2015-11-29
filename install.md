@@ -221,7 +221,7 @@ $ tail -F /opt/tomcat/logs/catalina.out
   resourceTypeClass  = http://mmisw.org/ont/mmi/resourcetype/ResourceType
   authorityClass     = http://mmisw.org/ont/mmi/authority/Authority}
 ...
-
+```
 
 
 ### Other preparations
@@ -234,7 +234,8 @@ Crontab:
 ```
 
 `orr_heartbeat.sh`:
-```
+
+```shell
 # bioportal/rest/users:
 TIME=`date`
 CODE=`curl -s -w '%{http_code}' 'http://localhost/bioportal/rest/users' -o  /tmp/orr_bioportal_users.xml`
