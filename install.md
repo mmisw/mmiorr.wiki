@@ -192,14 +192,6 @@ The location of this runtime configuration file needs to be `/etc/mmiorr.conf`.
 
 *Hint*: keep the file under `/opt/MMI-ORR/code/mmiorr/org.mmisw.orrportal/` and use a symlink from `/etc/mmiorr.conf`.
 
-Create the needed directories (TODO automate this)
-
-```shell
-$ sudo mkdir -p /opt/MMI-ORR/workspace/mmiregistry/previews
-$ sudo mkdir -p /opt/MMI-ORR/workspace/mmiregistry/resources
-$ sudo chown -R tomcat /opt/MMI-ORR/workspace
-```
-
 Now we can deploy the ORR:
 ```
 $ sudo cp _generated/orr.war /opt/tomcat/webapps/
