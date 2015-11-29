@@ -177,7 +177,7 @@ sparql.endpoint = "http://mmisw.org/sparql"
 ## (Opt) Branding options
 branding {
   ## logo: location of image shown in the upper left corner of the page.
-  #logo = ${workspace}/mylogo.png
+  #logo = "/absolute/path/to/my/logo.png"
 
   ## string used in page's <title> and some other places
   #app.title = "my ontology registry"
@@ -257,4 +257,3 @@ if [ "200" != "$CODE" ]; then
         echo "$TIME: error requesting ont?listall, code=$CODE";
 fi
 ```
-
