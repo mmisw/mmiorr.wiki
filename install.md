@@ -145,15 +145,33 @@ ont.service.url = "http://mmisw.org/ont"
 
 ## --------------------------------------------------------------------------------------------------
 ## (Required) ORR workspace directory:
+## Be sure your application server has full read-write access under this directory
 workspace = "/opt/MMI-ORR/workspace/mmiregistry"
 
 ## --------------------------------------------------------------------------------------------------
-## (Required) email account information used for user account management and notifications.
-## It needs to be a google account.
+## (Required) email related information used for user account management and notifications.
 email {
-  username = "...@gmail.com"
-  password = "..."
+  ## account used for sending emails. It needs to be a google account.
+  account {
+    username = "...@gmail.com"
+    password = "..."
+  }
+
+  ## info used to compose emails (when user resets password; notifications about registrations):
+  from    = "MMI-ORR <techlead@marinemetadata.org>"
+  replyTo = "techlead@marinemetadata.org"
 }
+
+## (Optional) notification settings
+notify {
+  ## (Optional) File with list of email addresses (one per line) to be notified of registrations.
+  ## If given, this file is read every time a notification is to be sent.
+  #recipientsFilename = "/absolute/path/to/file"
+}
+
+## --------------------------------------------------------------------------------------------------
+## (Required) URL of SPARQL endpoint (used for the advanced search UI):
+sparql.endpoint = "http://mmisw.org/sparql"
 
 # --------------------------------------------------------------------------------------------------
 ## (Opt) Branding options
@@ -168,7 +186,6 @@ branding {
   ## Only has effect (with omission in the UI if undefined) if the logo is also overwritten.
   #tou.url = "http://example.net/tou"
 }
-
 ```
 
 The location of this runtime configuration file needs to be `/etc/mmiorr.conf`.
@@ -193,16 +210,19 @@ Check `catalina.out` (under `/opt/tomcat/logs/`` to confirm the installation wen
 ```
 $ tail -F /opt/tomcat/logs/catalina.out
 ...
-INFO: Deploying web application archive /opt/apache-tomcat-7.0.40/webapps/orr.war
-2015-11-17 21:31:52,950 INFO  [org.mmisw.orrportal.gwt.server.OrrServiceImpl] - initializing ORR Portal...
-2015-11-17 21:31:53,013 INFO  [org.mmisw.orrportal.gwt.server.OrrConfig] - Loading configuration from /etc/mmiorr.conf
-2015-11-17 21:31:53,020 INFO  [org.mmisw.orrportal.gwt.server.OrrConfig] - Loaded OrrConfig: OrrConfig{
+2015-11-29 10:24:55,933 INFO  [org.mmisw.orrportal.gwt.server.OrrServiceImpl] - initializing ORR Portal...
+2015-11-29 10:24:56,039 INFO  [org.mmisw.orrportal.gwt.server.OrrConfig] - Loading configuration from /etc/mmiorr.conf
+2015-11-29 10:24:56,187 INFO  [org.mmisw.orrportal.gwt.server.OrrConfig] - Loaded OrrConfig: OrrConfig{
   ontServiceUrl      = http://mmisw.org/ont
   workspaceDir       = /opt/MMI-ORR/workspace/mmiregistry
   preUploadsDir      = /opt/MMI-ORR/workspace/mmiregistry/ontmd/preuploads
   voc2rdfDir         = /opt/MMI-ORR/workspace/mmiregistry/ontmd/preuploads/voc2rdf
   previewDir         = /opt/MMI-ORR/workspace/mmiregistry/ontmd/previews
-  emailUsername      = ...@gmail.com
+  emailUsername      = mmi.mmiorr@gmail.com
+  emailFrom          = MMI-ORR <techlead@marinemetadata.org>
+  emailReplyTo       = techlead@marinemetadata.org
+  notifyEmailsFilename = /etc/mmiorr/notifyemails
+  sparqlEndpoint     = http://mmisw.org/sparql
   brandingLogo       = null
   brandingAppTitle   = null
   brandingTouUrl     = http://marinemetadata.org/orr/tou
