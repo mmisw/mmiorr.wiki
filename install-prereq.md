@@ -1,3 +1,5 @@
+Notes initially adapted from the [wiki page](https://github.com/mmisw/miscn/wiki/u2g-mmisw) describing a host migration of the system. CentOS was the target machine in that opportunity. Package installation commands may need to be changed to the corresponding install commands for the target OS. 
+
 ## Prerequisites 
 
 - JDK 7
@@ -11,7 +13,7 @@
 
 (This [link](http://www.if-not-true-then-false.com/2010/install-sun-oracle-java-jdk-jre-7-on-fedora-centos-red-hat-rhel/) was useful to me.)
 
-Get the latest JDK7 available from Oracle. The following was with `jdk-7u21-linux-x64.rpm` as used for the TAMU server/ Adjust instructions as appropriate.
+Get the latest JDK7 available from Oracle. The following was with `jdk-7u21-linux-x64.rpm` as used for the TAMU server. Adjust instructions as needed.
 
 (Note: ideally, we would prefer JDK8, but there's a bug in the underlying Spring library used by Bioportal, so we need to stick with 7.)
 
@@ -41,6 +43,9 @@ Get the latest JDK7 available from Oracle. The following was with `jdk-7u21-linu
 
 
 **Apache Tomcat**
+
+Get the latest Tomcat available from Apache. The following was with `apache-tomcat-7.0.40.tar.gz` as used for the TAMU server. Adjust instructions as needed.
+
 
     $ wget "http://apache.mirrors.tds.net/tomcat/tomcat-7/v7.0.40/bin/apache-tomcat-7.0.40.tar.gz"
     $ cd /opt/
