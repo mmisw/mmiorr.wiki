@@ -99,6 +99,8 @@ Get the connector, build it, and install it:
 
 ### Edit `/etc/httpd/conf/httpd.conf`
 
+Add the following after the other LoadModule directives.
+
     LoadModule jk_module modules/mod_jk.so
     <IfModule mod_jk.c>
             JKWorkersFile /etc/httpd/conf/workers.properties
