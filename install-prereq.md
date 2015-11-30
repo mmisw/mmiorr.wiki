@@ -44,7 +44,7 @@ Get the latest JDK7 available from Oracle. The following was with `jdk-7u21-linu
 
 **Apache Tomcat**
 
-Get the latest Tomcat available from Apache. The following was with `apache-tomcat-7.0.40.tar.gz` as used for the TAMU server. Adjust instructions as needed.
+Get the latest Tomcat 7 available from Apache. The following was with `apache-tomcat-7.0.40.tar.gz` as used for the TAMU server. Adjust instructions as needed.
 
 
     $ wget "http://apache.mirrors.tds.net/tomcat/tomcat-7/v7.0.40/bin/apache-tomcat-7.0.40.tar.gz"
