@@ -13,10 +13,10 @@ Notes initially adapted from the [wiki page](https://github.com/mmisw/miscn/wiki
 
 (This [link](http://www.if-not-true-then-false.com/2010/install-sun-oracle-java-jdk-jre-7-on-fedora-centos-red-hat-rhel/) was useful to me.)
 
-Get the latest JDK7 available from Oracle, which is 7u80. (The rest of these instructions was performed with `jdk-7u21-linux-x64.rpm`, as that was used for the TAMU server. Adjust instructions as needed.) 
+Get the latest JDK7 distribution (likely 7u80) available from Oracle, and put it into /opt/MMI-ORR/Downloads. (The rest of these instructions was performed with `jdk-7u21-linux-x64.rpm`, as that was used for the TAMU server. Adjust instructions as needed.) 
 
 For a command-line download of the latest, use
-`wget --no-check-certificate --no-cookies --header "Cookie: oraclelicense=accept-securebackup-cookie" http://download.oracle.com/otn-pub/java/jdk/7u80-b15/jdk-7u80-linux-x64.rpm` 
+    `wget --no-check-certificate --no-cookies --header "Cookie: oraclelicense=accept-securebackup-cookie" http://download.oracle.com/otn-pub/java/jdk/7u80-b15/jdk-7u80-linux-x64.rpm` 
 (derived from [this page](https://gist.github.com/tankchintan/1335220)).
 
 (Note: ideally, we would prefer JDK8, but there's a bug in the underlying Spring library used by Bioportal, so we need to stick with 7.)
@@ -50,7 +50,7 @@ For a command-line download of the latest, use
 
 Get the latest Tomcat 7 available from Apache. The following was with `apache-tomcat-7.0.40.tar.gz` as used for the TAMU server. Adjust instructions as needed.
 
-
+    $ cd /opt/MMI-ORR/Downloads
     $ wget "http://apache.mirrors.tds.net/tomcat/tomcat-7/v7.0.40/bin/apache-tomcat-7.0.40.tar.gz"
     $ cd /opt/
     $ sudo tar zxf ~-/apache-tomcat-7.0.40.tar.gz
@@ -62,10 +62,11 @@ Get the latest Tomcat 7 available from Apache. The following was with `apache-to
 
 **Apache Ant**
 
+    $ cd /opt/MMI-ORR/Downloads
     $ wget "http://mirror.cogentco.com/pub/apache//ant/binaries/apache-ant-1.9.0-bin.tar.gz"
     $ cd /opt/
     $ sudo tar zxf ~-/apache-ant-1.9.0-bin.tar.gz
-    $ vi ~/.bash_profile  # to set ANT_HOME
+    $ vi ~/.bash_profile  # to set ANT_HOME (to the install directory, no trailing slash), add $ANT_HOME/bin to PATH
 
 ## Apache and Tomcat configs
 
