@@ -116,6 +116,8 @@ Add the following after the other LoadModule directives.
 
 ### Create `/etc/httpd/conf/workers.properties`
 
+Define it as the following text, substituting the correct version of the java JDK.
+
     # MMISW
     # Define some properties
     workers.apache_log=/var/log/httpd/mod_jk.log
