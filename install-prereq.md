@@ -55,6 +55,8 @@ Get the latest Tomcat 7 available from Apache. The following was with `apache-to
     $ cd /opt/
     $ sudo tar zxf ~-/apache-tomcat-7.0.40.tar.gz
     $ sudo ln -s /opt/apache-tomcat-7.0.40 ./tomcat
+    $# if this is the first install on this computer, you will need to add a tomcat user/group
+    $# sudo adduser tomcat
     $ sudo chown -R tomcat:tomcat /opt/tomcat/
 
 
