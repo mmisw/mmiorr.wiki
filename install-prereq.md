@@ -99,6 +99,8 @@ Get the connector, build it, and install it:
 
 ### Edit `/etc/httpd/conf/httpd.conf`
 
+(This and following edits require use of sudo.)
+
 Add the following after the other LoadModule directives.
 
     LoadModule jk_module modules/mod_jk.so
