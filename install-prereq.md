@@ -7,10 +7,15 @@
 - MySQL
 - BioPortal core
 
-**JDK 7** ([installation on centos](http://www.if-not-true-then-false.com/2010/install-sun-oracle-java-jdk-jre-7-on-fedora-centos-red-hat-rhel/))
+**JDK 7** 
+
+(This [link](http://www.if-not-true-then-false.com/2010/install-sun-oracle-java-jdk-jre-7-on-fedora-centos-red-hat-rhel/) was useful to me.)
+
+Get the latest JDK7 available from Oracle. The following was with `jdk-7u21-linux-x64.rpm` as used for the TAMU server/ Adjust instructions as appropriate.
+
+(Note: ideally, we would prefer JDK8, but there's a bug in the underlying Spring library used by Bioportal, so we need to stick with 7.)
 
     $ cd /opt/MMI-ORR/Downloads
-    $ # get the file from oracle (jdk-7u21-linux-x64.rpm)
     $ sudo rpm -Uvh jdk-7u21-linux-x64.rpm
     $ sudo alternatives --config java
     There are 5 programs which provide 'java'.
