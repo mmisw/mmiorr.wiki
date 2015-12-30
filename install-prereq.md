@@ -133,6 +133,10 @@ Define it as the following text, substituting the correct version of the java JD
 
 ### Update `/etc/httpd/conf.d/ssl.conf`
 
+If ssl.conf does not exist, mod_ssl likely needs to be installed. Use
+    sudo yum install mod_ssl
+and the ssl.conf should appear. At the end of the file, before the </VirtualHost> closing tag, insert the following 4 lines:
+
     ...
     # MMISW
     RewriteEngine On
@@ -152,7 +156,8 @@ Create a `/etc/init.d/tomcat` file as a copy of the corresponding file on the TA
     tomcat          0:off   1:off   2:off   3:on    4:on    5:on    6:off
 
 
-At this point Apache HTTP and Tomcat should be completely set up and running. Try something like `telnet localhost 80` for a quick verification.
+At this point Apache HTTP and Tomcat should be completely set up and running. Try something like `curl http://127.0.0.1` 
+for a quick verification.
 
 ## AllegroGraph server
 
