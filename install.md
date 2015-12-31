@@ -64,8 +64,12 @@ The following is needed for the MySQL JDBC driver to be found at runtime:
 ```shell
 $ sudo cp -pi /opt/MMI-ORR/code/bioportal/1005/WebRoot/WEB-INF/lib/mysql-connector-java-5.1.6-bin.jar /opt/tomcat/lib/
 ```
-- Restart tomcat
-
+- Restart tomcat 
+```shell
+$ ls -l /etc/init.d/tomcat          # see if tomcat has execution bit set
+$ sudo chmod +x /etc/init.d/tomcat  # if not, set the execution bit
+# sudo service tomcat start     
+```
 
 Now build and deploy `ont.war`:
 
