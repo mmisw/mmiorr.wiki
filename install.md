@@ -19,8 +19,7 @@ $ mkdir /opt/MMI-ORR/Downloads/
 
 ## Basic pre-requisites
 
-See [this wiki](install-prereq)
-
+See [this wiki](install-prereq) for installation instructions for the basic components: apache, JDK 7, Apache HTTP server, Apache Tomcat, AllegroGraph server, MySQL, and the BioPortal core (v1005!).
 
 ## MMI ORR software
 
@@ -71,7 +70,10 @@ $ sudo chmod +x /etc/init.d/tomcat  # if not, set the execution bit
 # sudo service tomcat start     
 ```
 
-- Now build and deploy `ont.war` (we're still in `/opt/MMI-ORR/code/mmiorr/org.mmisw.ont`):
+- Now build and deploy `ont.war`:
+
+Note we're still in `/opt/MMI-ORR/code/mmiorr/org.mmisw.ont`). If you haven't done the Allegrograph installation from the basic pre-requisites wiki, you need to do so before executing this section.
+
 ```shell
 $ ant war
 $ sudo chown -R tomcat:tomcat /opt/MMI-ORR/workspace/mmiregistry
