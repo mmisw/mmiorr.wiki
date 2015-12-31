@@ -71,20 +71,17 @@ $ sudo chmod +x /etc/init.d/tomcat  # if not, set the execution bit
 # sudo service tomcat start     
 ```
 
-Now build and deploy `ont.war`:
-
+- Now build and deploy `ont.war` (we're still in `/opt/MMI-ORR/code/mmiorr/org.mmisw.ont`):
 ```shell
 $ ant war
 $ sudo chown -R tomcat:tomcat /opt/MMI-ORR/workspace/mmiregistry
 $ sudo cp  _generated/ont.war /opt/tomcat/webapps/
-$ tail -f /opt/tomcat/logs/catalina.out
+$ tail -f -10 /opt/tomcat/logs/catalina.out
 ...
 2015-11-17 21:06:11,389 INFO  [org.mmisw.ont.OntServlet] - MMI Ontology and Term URI Resolver. Version 2.5.4 (201511171913): init complete.
 ```
 
-For a basic test open http://localhost:8080/ont 
-
-
+For a basic test open the ont page at http://localhost:8080/ont (or use `curl http://localhost:8080/ont`)
 
 ### ORR Portal
 
