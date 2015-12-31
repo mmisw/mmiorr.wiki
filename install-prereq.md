@@ -13,13 +13,15 @@ Notes initially adapted from the [wiki page](https://github.com/mmisw/miscn/wiki
 
 (This [link](http://www.if-not-true-then-false.com/2010/install-sun-oracle-java-jdk-jre-7-on-fedora-centos-red-hat-rhel/) was useful to me.)
 
-Get the latest JDK7 distribution (likely 7u80) available from Oracle, and put it into /opt/MMI-ORR/Downloads. (The rest of these instructions was performed with `jdk-7u21-linux-x64.rpm`, as that was used for the TAMU server. Adjust instructions as needed.) 
+Get the latest JDK7 distribution (likely 7u80) available from Oracle, and put it into /opt/MMI-ORR/Downloads. 
 
 For a command-line download of the latest, use
     `wget --no-check-certificate --no-cookies --header "Cookie: oraclelicense=accept-securebackup-cookie" http://download.oracle.com/otn-pub/java/jdk/7u80-b15/jdk-7u80-linux-x64.rpm` 
 (derived from [this page](https://gist.github.com/tankchintan/1335220)).
 
 (Note: ideally, we would prefer JDK8, but there's a bug in the underlying Spring library used by Bioportal, so we need to stick with 7.)
+
+These example instructions were performed with `jdk-7u21-linux-x64.rpm`, as that was used for the TAMU server. Adjust instructions as needed for the version you download.
 
     $ cd /opt/MMI-ORR/Downloads
     $ sudo rpm -Uvh jdk-7u21-linux-x64.rpm
@@ -40,11 +42,19 @@ For a command-line download of the latest, use
     Java(TM) SE Runtime Environment (build 1.7.0_21-b11)
     Java HotSpot(TM) 64-Bit Server VM (build 23.21-b01, mixed mode)
 
+Notes regarding the above:
+* Be sure to type selection number 5, and not 1 (despite all that highlighting for #1).
+* After completing the build, edit your .bash_profile file to set JAVA_HOME and PATH, and export the path:
+    # User variables
+    ANT_HOME=/opt/apache-ant-1.9.6  # (You'll add this later)
+    JAVA_HOME=/usr/java/latest
+    # User specific environment and startup programs
+    PATH=$PATH:$HOME/.local/bin:$HOME/bin:$ANT_HOME/bin:$JAVA_HOME/bin
+
+
 **Apache HTTP server** (devel)
 
     $ sudo yum install httpd-devel.x86_64
-
-
 
 **Apache Tomcat**
 
@@ -58,7 +68,6 @@ Get the latest Tomcat 7 available from Apache. The following was with `apache-to
     $# if this is the first install on this computer, you will need to add a tomcat user/group
     $# sudo adduser tomcat
     $ sudo chown -R tomcat:tomcat /opt/tomcat/
-
 
 **Apache Ant**
 
@@ -156,8 +165,9 @@ Create a `/etc/init.d/tomcat` file as a copy of the corresponding file on the TA
     tomcat          0:off   1:off   2:off   3:on    4:on    5:on    6:off
 
 
-At this point Apache HTTP and Tomcat should be completely set up and running. Try something like `curl http://127.0.0.1` 
-for a quick verification.
+At this point Apache HTTP and Tomcat should be completely set up and running. 
+
+Try something like `curl http://127.0.0.1` for a quick verification.
 
 ## AllegroGraph server
 
@@ -241,7 +251,7 @@ First start:
 
 [AGWebView](http://franz.com/agraph/agwebview/index.lhtml) interface at http://mmisw.tamucc.edu:10035
 
-The `mmiorr` repository was already created because of previous runs of the Ont service (ie. web interface no needed to create the repo).
+The `mmiorr` repository was already created because of previous runs of the Ont service (ie. web interface not needed to create the repo).
 
 ```shell
 $ sudo ls -lrth /opt/MMI-ORR/workspace/agraph/rootcatalog/mmiorr/
@@ -296,20 +306,20 @@ Starting mysqld:                                           [  OK  ]
 
 $ /usr/bin/mysql_secure_installation
 ...
-Set root password? [Y/n] 
+Set root password? [Y/n] Y
 New password: 
 Re-enter new password: 
 Password updated successfully!
 ...
-Remove anonymous users? [Y/n] 
+Remove anonymous users? [Y/n] Y
  ... Success!
 ...
-Disallow root login remotely? [Y/n] 
+Disallow root login remotely? [Y/n] Y
  ... Success!
 ...
 Remove test database and access to it? [Y/n] n
  ... skipping.
-Reload privilege tables now? [Y/n] 
+Reload privilege tables now? [Y/n] Y
  ... Success!
 ...
 All done!  If you've completed all of the above steps, your MySQL
@@ -318,15 +328,15 @@ installation should now be secure.
 
 ## BioPortal
 
-A Subversion client program is needed to get the BioPortal code.
+A Subversion client program is needed to get the BioPortal code. svn is installed by default on many systems; otherwise you will need to install it.
 
-Code checkout
+Code checkout (there is some noise from the BioPortal server, which can be ignored):
 ```shell
 $ cd /opt/MMI-ORR
 $ mkdir -p code/bioportal
 $ cd code/bioportal
 $ svn checkout --username anonymous https://bmir-gforge.stanford.edu/svn/bioportal_core/tags/1005
-# enter a blank password
+# hit return to enter a blank password
 ```
 
 ### Creation of dbs and users
@@ -419,18 +429,27 @@ lexgrid.db.user=bp_lexgrid_user
 lexgrid.db.password=zzzz
 ```
 
-Then:
+Then you will build and deploy the bioportal.war. 
 
 ```shell
 $ mkdir -p /opt/MMI-ORR/workspace/bioportal/resources
 $ sudo chown -R `whoami` /opt/MMI-ORR/workspace/bioportal  # to temporarily facilitate the build
 $ ant clean
 $ ant createwar
-$ sudo ant deploywar
-$ ls -l /opt/tomcat/webapps/bioportal.war
+$ sudo -E ant deploywar  # -E preserves the environment, so ant can find the Java SDK you just installed
+$   # (on my system, needed sudo /opt/apache-ant-1.9.6/bin/ant deploywar to find ant; not sure why)
+$ ls -l /opt/tomcat/webapps/bioportal.war  # check that it's there
 -rw-r--r--. 1 root root 49577775 May 20 22:35 /opt/tomcat/webapps/bioportal.war
 ```
 
+If you have a problem with the first ant deploywar command, you will have to manually remove a few files (ant clean won't do it, even run with sudo). These are (relative to the 1005/ path):
+```shell
+sudo rm src/java/org/ncbo/stanford/resource/generated/message.properties 
+sudo rm WebRoot/WEB-INF/resources/config/config.props
+sudo rm WebRoot/META-INF/context.xml 
+sudo rm WebRoot/WEB-INF/web.xml
+````
+
 ### Bioportal deployment test
 
-OK.
+OK. (? - think this gets tested in the main https://github.com/mmisw/mmiorr/wiki/install .)
