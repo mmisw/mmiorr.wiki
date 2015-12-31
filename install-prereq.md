@@ -364,6 +364,15 @@ Query OK, 0 rows affected (0.00 sec)
 mysql> create user bp_protege_user;
 Query OK, 0 rows affected (0.00 sec)
 
+mysql> set password for 'bp_lexgrid_user'@'localhost' = password('xxxx');
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> set password for 'bioportal_user'@'localhost' = password('yyyy');
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> set password for 'bp_protege_user'@'localhost' = password('zzzz');
+Query OK, 0 rows affected (0.00 sec)
+
 mysql> grant all on *.* to 'bioportal_user'@'localhost';
 Query OK, 0 rows affected (0.00 sec)
 
@@ -402,12 +411,12 @@ The properties updated in build.properties are:
 bioportal.resource.path=/opt/MMI-ORR/workspace/bioportal/resources
 appserver.home=/opt/tomcat
 appserver.lib=${appserver.home}/lib     # note: original has .../common/lib
-bioportal.jdbc.username=uu
+bioportal.jdbc.username=bioportal_user
 bioportal.jdbc.password=xxxx
-protege.jdbc.username=uu
-protege.jdbc.password=xxxx
-lexgrid.db.user=uu
-lexgrid.db.password=xxxx
+protege.jdbc.username=bp_protege_user
+protege.jdbc.password=yyyy
+lexgrid.db.user=bp_lexgrid_user
+lexgrid.db.password=zzzz
 ```
 
 Then:
