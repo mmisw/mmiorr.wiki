@@ -335,10 +335,10 @@ $ svn checkout --username anonymous https://bmir-gforge.stanford.edu/svn/bioport
 $ mysql -u root -p
 Enter password: 
 Welcome to the MySQL monitor.  Commands end with ; or \g.
-Your MySQL connection id is 12
-Server version: 5.1.69 Source distribution
+Your MySQL connection id is 9
+Server version: 5.5.46 Source distribution
 
-Copyright (c) 2000, 2013, Oracle and/or its affiliates. All rights reserved.
+Copyright (c) 2000, 2015, Oracle and/or its affiliates. All rights reserved.
 
 Oracle is a registered trademark of Oracle Corporation and/or its
 affiliates. Other names may be trademarks of their respective
@@ -373,9 +373,9 @@ Query OK, 0 rows affected (0.00 sec)
 mysql> grant all on *.* to 'bp_protege_user'@'localhost';
 Query OK, 0 rows affected (0.00 sec)
 
-mysql> Bye
+mysql> exit;
+Bye
 ```
-
 
 ## BioPortal build
 
