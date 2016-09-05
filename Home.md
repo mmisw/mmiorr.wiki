@@ -1,4 +1,4 @@
-### MMI ORR v2 top v3 migration
+### MMI ORR v2 to v3 migration
 
 For any bookmarks out there, 
 `https?://mmisw.org/orr/` should redirect to new dispatch at `https?://mmisw.org/ont/`
