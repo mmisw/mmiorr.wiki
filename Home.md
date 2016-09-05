@@ -14,5 +14,5 @@ Tests to verify the expected redirection behavior:
 | http://mmisw.org/orr/#so/device      |  http://mmisw.org/ont/#/so/device      |
 | http://mmisw.org/orr/#st/chlorophyl  |  http://mmisw.org/ont/#/st/chlorophyl  |
 | http://mmisw.org/orr/#http://mmisw.org/ont/mmi/platform | http://mmisw.org/ont/?uri=http://mmisw.org/ont/mmi/platform |
-| http://mmisw.org/orr/#http://omv.ontoware.org/2005/05/ontology| http://mmisw.org/ont/?uri=omv.ontoware.org/2005/05/ontology |
+| http://mmisw.org/orr/#https://www.w3.org/ns/ssn | http://mmisw.org/ont/?uri=https://www.w3.org/ns/ssn |
 | http://mmisw.org/orr/#__test | (no redirection; to review redirection source index.html)
