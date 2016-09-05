@@ -1,1 +1,17 @@
-Welcome to the mmiorr wiki!
+### MMI ORR v2 top v3 migration
+
+For any bookmarks out there, 
+`https?://mmisw.org/orr/` should redirect to new dispatch at `https?://mmisw.org/ont/`
+once v3 is installed at `/ont/`.
+
+For this, a new `index.html` will deployed at the `/orr/` path to take care of the redirection according to the routes supported in v2 and corresponding appropriate handling in v3.
+
+Tests to verify the expected redirection behavior:
+
+|From | To |
+|-----|----|
+| https://mmisw.org/orr/#b              |  https://mmisw.org/ont/                 |
+| https://mmisw.org/orr/#so/device      |  https://mmisw.org/ont/#/so/device      |
+| https://mmisw.org/orr/#st/chlorophyl  |  https://mmisw.org/ont/#/st/chlorophyl  |
+| https://mmisw.org/orr/#http://mmisw.org/ont/mmi/platform | https://mmisw.org/ont/?uri=http://mmisw.org/ont/mmi/platform |
+| https://mmisw.org/orr/#http://omv.ontoware.org/2005/05/ontology| https://mmisw.org/ont/?uri=omv.ontoware.org/2005/05/ontology |
