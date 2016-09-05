@@ -10,8 +10,9 @@ Tests to verify the expected redirection behavior:
 
 |From | To |
 |-----|----|
-| https://mmisw.org/orr/#b              |  https://mmisw.org/ont/                 |
-| https://mmisw.org/orr/#so/device      |  https://mmisw.org/ont/#/so/device      |
-| https://mmisw.org/orr/#st/chlorophyl  |  https://mmisw.org/ont/#/st/chlorophyl  |
-| https://mmisw.org/orr/#http://mmisw.org/ont/mmi/platform | https://mmisw.org/ont/?uri=http://mmisw.org/ont/mmi/platform |
-| https://mmisw.org/orr/#http://omv.ontoware.org/2005/05/ontology| https://mmisw.org/ont/?uri=omv.ontoware.org/2005/05/ontology |
+| http://mmisw.org/orr/#b              |  http://mmisw.org/ont/                 |
+| http://mmisw.org/orr/#so/device      |  http://mmisw.org/ont/#/so/device      |
+| http://mmisw.org/orr/#st/chlorophyl  |  http://mmisw.org/ont/#/st/chlorophyl  |
+| http://mmisw.org/orr/#http://mmisw.org/ont/mmi/platform | http://mmisw.org/ont/?uri=http://mmisw.org/ont/mmi/platform |
+| http://mmisw.org/orr/#http://omv.ontoware.org/2005/05/ontology| http://mmisw.org/ont/?uri=omv.ontoware.org/2005/05/ontology |
+| http://mmisw.org/orr/#__test | (no redirection; to review redirection source index.html)
