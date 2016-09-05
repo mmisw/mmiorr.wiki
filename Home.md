@@ -4,7 +4,7 @@ For any bookmarks out there,
 `https?://mmisw.org/orr/` should redirect to new dispatch at `https?://mmisw.org/ont/`
 once v3 is installed at `/ont/`.
 
-For this, a new `index.html` will deployed at the `/orr/` path to take care of the redirection according to the routes supported in v2 and corresponding appropriate handling in v3.
+For this, a new `index.html` will be deployed at the `/orr/` path to take care of the redirection according to the routes supported in v2 and corresponding appropriate handling in v3.
 
 Tests to verify the expected redirection behavior:
 
