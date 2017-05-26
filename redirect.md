@@ -2,11 +2,12 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <!--   See https://github.com/mmisw/mmiorr/wiki   -->
   <script>
     var hash = (window.location.hash || '').trim();
     console.debug("hash=[" +hash+ "]");
-    var targetBase = '/ont_tmp3/';
-    var location;
+
+    var newLocation = '/ont_tmp3/';  // change to 'ont/'
 
     if (!hash || hash === '#'
       || hash === '#admin'
@@ -19,30 +20,35 @@
       || hash === '#voc2rdf'
       || hash === '#vine'
     ) {
-      location = targetBase;
+      // newLocation = targetBase;
     }
     else if (hash.startsWith('#so')) {
-      location = targetBase + '#/so' + hash.substring(3);
+      newLocation += '#/so' + hash.substring(3);
     }
     else if (hash.startsWith('#st')) {
-      location = targetBase + '#/st' + hash.substring(3);
+      newLocation += '#/st' + hash.substring(3);
     }
     else if (hash === '#rx') {
-      location = targetBase + '#/rx';
+      newLocation += '#/rx';
     }
     else if (hash === '#__test') {
       // do not redirect.
     }
     else if (hash.startsWith('#')) {
-      location = targetBase + '?uri=' + hash.substring(1);
+      newLocation += '?uri=' + hash.substring(1);
     }
     else {
-      location = targetBase + '?uri=' + hash;
+      newLocation += '?uri=' + hash;
     }
-    window.location = location;
+
+    console.debug("newLocation=[" +newLocation+ "]");
+    if (newLocation) {
+      //--- window.location = newLocation;
+    }
   </script>
 </head>
 <body>
+Hello
 </body>
 </html>
 ```
