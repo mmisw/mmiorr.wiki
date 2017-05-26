@@ -17,7 +17,7 @@ ProxyPass to map `/ont` to new ORR v3 application
 ## `orr* -> ont` redirections
 
 For any bookmarks out there, 
-`https?://mmisw.org/orr/` should redirect to new dispatch at `https?://mmisw.org/ont/`
+`https?://mmisw.org/orr` should redirect to new dispatch at `https?://mmisw.org/ont`
 once v3 is installed at `/ont/`.
 
 For this, a new `index.html` will be deployed at the `/orr/` path to take care of the redirection according to the routes supported in v2 and corresponding appropriate handling in v3.
@@ -26,7 +26,6 @@ Tests to verify the expected redirection behavior:
 
 |From | To |
 |-----|----|
-| http://mmisw.org/orr/sparql          |  http://mmisw.org/ont/sparql           |
 | http://mmisw.org/orr/#b              |  http://mmisw.org/ont/                 |
 | http://mmisw.org/orr/#so/device      |  http://mmisw.org/ont/#/so/device      |
 | http://mmisw.org/orr/#st/chlorophyl  |  http://mmisw.org/ont/#/st/chlorophyl  |
@@ -34,6 +33,14 @@ Tests to verify the expected redirection behavior:
 | http://mmisw.org/orr/#https://www.w3.org/ns/ssn | http://mmisw.org/ont/?uri=https://www.w3.org/ns/ssn |
 
 [`orr/index.html`](../redirect): 
+
+Also, the following redirect is needed:
+
+|From | To |
+|-----|----|
+| http://mmisw.org/orr/sparql          |  http://mmisw.org/ont/sparql           |
+
+which can be taken care of with a simple Apache redirect.
 
 ## Google Analytics and ReCAPTCHA
 
