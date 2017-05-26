@@ -1,4 +1,16 @@
-### MMI ORR v2 to v3 migration
+# MMI ORR v2 to v3 migration
+
+- [ ] Google Analytics
+- [ ] reCaptcha
+- [ ] `orr* -> ont` redirections
+- [ ] full database migration
+- [ ] review of generated organizations
+
+## Analytics
+
+## ReCAPTCHA
+
+## `orr* -> ont` redirections
 
 For any bookmarks out there, 
 `https?://mmisw.org/orr/` should redirect to new dispatch at `https?://mmisw.org/ont/`
