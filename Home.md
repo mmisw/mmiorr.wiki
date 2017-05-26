@@ -2,10 +2,13 @@
 
 Key steps include:
 
-- [ ] `orr* -> ont` redirections
-- [ ] Google Analytics and ReCAPTCHA
-- [ ] Full database migration (users, ontologies, versions)
-- [ ] Review and testing (ontologies, users, generated organizations, permissions, etc.)
+|tested|final|what|
+|------|-----|----|
+|  ✔️  |     | `orr* -> ont` redirections
+|  ✔️  |     |  adjustments to `ssl.conf` and `httpd/conf`
+|      |     |  Google Analytics and ReCAPTCHA
+|  ✔️  |     |  Full database migration (users, ontologies, versions)
+|  ✔️  |     |  Review and testing (ontologies, users, generated organizations, permissions, etc.)
 
 ## `orr* -> ont` redirections
 
@@ -28,6 +31,9 @@ Tests to verify the expected redirection behavior:
 
 [`orr/index.html`](../redirect): 
 
+## Adjustments to `ssl.conf` and `httpd/conf`
+
+ProxyPass to map `/ont` to new ORR v3 application
 
 ## Google Analytics and ReCAPTCHA
 
