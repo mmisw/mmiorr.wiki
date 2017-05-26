@@ -4,7 +4,7 @@ Key steps include:
 
 |tested|final|what|
 |------|-----|----|
-|  ✔️  |     |  adjustments to `ssl.conf` and `httpd/conf`
+|  ✔️  |     |  adjustments to `ssl.conf` and `httpd.conf`
 |  ✔️  |     | `orr* -> ont` redirections
 |      |     |  Google Analytics and ReCAPTCHA
 |  ✔️  |     |  Full database migration (users, ontologies, versions)
