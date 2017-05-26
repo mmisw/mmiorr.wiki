@@ -7,7 +7,7 @@
     var hash = (window.location.hash || '').trim();
     console.debug("hash=[" +hash+ "]");
 
-    var newLocation = '/ont_tmp3/';  // change to 'ont/'
+    var newLocation = '/ont/';
 
     if (!hash || hash === '#'
       || hash === '#admin'
@@ -41,14 +41,32 @@
       newLocation += '?uri=' + hash;
     }
 
-    console.debug("newLocation=[" +newLocation+ "]");
+    // console.debug("newLocation=[" +newLocation+ "]");
     if (newLocation) {
-      //--- window.location = newLocation;
+      window.location = newLocation;
     }
   </script>
+  <noscript>
+   <div style="font-family: monospace;width:100%;text-align:center">
+     <div style="color:gray">
+       (Automatic redirection not performed because Javascript is disabled.)
+     </div>
+     <br><br>
+     <div style="font-size:large">
+       Please note:
+       <br><br>
+       As of MMI ORR version 3, the end-user facing portal
+       <br>
+       itself is also dispatched from <a href="http://mmisw.org/ont">mmisw.org/ont</a>
+       <br><br>
+       (previously from mmisw.org/orr).
+       <br><br>
+       Please update any /orr-based bookmarks you may have.
+      </div>
+    </div>
+  </noscript>
 </head>
 <body>
-Hello
 </body>
 </html>
 ```
