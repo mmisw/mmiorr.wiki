@@ -4,11 +4,15 @@ Key steps include:
 
 |tested|final|what|
 |------|-----|----|
-|  ✔️  |     | `orr* -> ont` redirections
 |  ✔️  |     |  adjustments to `ssl.conf` and `httpd/conf`
+|  ✔️  |     | `orr* -> ont` redirections
 |      |     |  Google Analytics and ReCAPTCHA
 |  ✔️  |     |  Full database migration (users, ontologies, versions)
 |  ✔️  |     |  Review and testing (ontologies, users, generated organizations, permissions, etc.)
+
+## Adjustments to `ssl.conf` and `httpd/conf`
+
+ProxyPass to map `/ont` to new ORR v3 application
 
 ## `orr* -> ont` redirections
 
@@ -30,10 +34,6 @@ Tests to verify the expected redirection behavior:
 | http://mmisw.org/orr/#https://www.w3.org/ns/ssn | http://mmisw.org/ont/?uri=https://www.w3.org/ns/ssn |
 
 [`orr/index.html`](../redirect): 
-
-## Adjustments to `ssl.conf` and `httpd/conf`
-
-ProxyPass to map `/ont` to new ORR v3 application
 
 ## Google Analytics and ReCAPTCHA
 
