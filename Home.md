@@ -1,14 +1,11 @@
-# MMI ORR v2 to v3 migration
+# MMI ORR: v2-to-v3 migration
 
-- [ ] Google Analytics
-- [ ] reCaptcha
+Key steps include:
+
 - [ ] `orr* -> ont` redirections
-- [ ] full database migration
-- [ ] review of generated organizations
-
-## Analytics
-
-## ReCAPTCHA
+- [ ] Google Analytics and ReCAPTCHA
+- [ ] Full database migration (users, ontologies, versions)
+- [ ] Review and testing (ontologies, users, generated organizations, permissions, etc.)
 
 ## `orr* -> ont` redirections
 
@@ -79,3 +76,19 @@ Tests to verify the expected redirection behavior:
 </body>
 </html>
 ```
+
+## Google Analytics and ReCAPTCHA
+
+Capture the relevant settings in `orront.conf`.
+
+## Full database migration (users, ontologies, versions)
+
+```
+$ sbt run
+```
+
+## Review and testing
+
+- ontologies, users, generated organizations, permissions
+- notifications
+- etc.
