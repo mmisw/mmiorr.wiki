@@ -2,13 +2,12 @@
 
 Key steps include:
 
-|tested|final|what|
-|------|-----|----|
-|  ✔️  |     |  adjustments to `ssl.conf` and `httpd.conf`
-|  ✔️  |     | `orr* -> ont` redirections
-|      |     |  Google Analytics and ReCAPTCHA
-|  ✔️  |     |  Full database migration (users, ontologies, versions)
-|  ✔️  |     |  Review and testing (ontologies, users, generated organizations, permissions, etc.)
+- [x] adjustments to `ssl.conf` and `httpd.conf`                                                      
+- [x] `orr* -> ont` redirections                                                                       
+- [x] Google Analytics and ReCAPTCHA                                                                   
+- [x] Full database migration (users, ontologies, versions)                                           
+- [x] Enable REST API documentation at https://mmisw.org/ontapi/                                      
+- [ ] Review and testing (ontologies, users, generated organizations, permissions, etc.)              
 
 ## Adjustments to `ssl.conf` and `httpd/conf`
 
