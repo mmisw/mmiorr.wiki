@@ -7,9 +7,10 @@ Key steps include:
 - [x] Google Analytics and ReCAPTCHA                                                                   
 - [x] Full database migration (users, ontologies, versions)                                           
 - [x] Enable REST API documentation at https://mmisw.org/ontapi/                                      
-- [ ] Review and testing (ontologies, users, generated organizations, permissions, etc.)              
+- [x] Temporarily keep v2 at https://mmisw.org/_orr2/ - https://mmisw.org/_ont2/      
+- [ ] Review and testing (ontologies, users, generated organizations, permissions, etc.)      
 
-## Adjustments to `ssl.conf` and `httpd/conf`
+## Adjustments to `ssl.conf` and `httpd.conf`
 
 ProxyPass to map `/ont` to new ORR v3 application
 
